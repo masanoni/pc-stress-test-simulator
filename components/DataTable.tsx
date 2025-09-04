@@ -6,11 +6,12 @@ interface DataTableProps {
 }
 
 const DataTable: React.FC<DataTableProps> = ({ data }) => {
-    const tableContainerRef = useRef<HTMLDivElement>(null);
+    const bodyRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        if (tableContainerRef.current) {
-            tableContainerRef.current.scrollTop = tableContainerRef.current.scrollHeight;
+        // Auto-scroll to the bottom on new data
+        if (bodyRef.current) {
+            bodyRef.current.scrollTop = bodyRef.current.scrollHeight;
         }
     }, [data]);
     
@@ -24,35 +25,44 @@ const DataTable: React.FC<DataTableProps> = ({ data }) => {
   }
 
   return (
-    <div ref={tableContainerRef} className="h-full overflow-y-auto bg-gray-900/50 rounded-lg border border-gray-700">
-      <table className="w-full text-sm text-left text-gray-400">
-        <thead className="text-xs text-gray-300 uppercase bg-gray-700/50 sticky top-0">
-          <tr>
-            <th scope="col" className="px-4 py-3 text-center">Cycle</th>
-            <th scope="col" className="px-4 py-3">Time</th>
-            <th scope="col" className="px-4 py-3 text-center">Duration (s)</th>
-            <th scope="col" className="px-4 py-3 text-center">Temp (°C)</th>
-            <th scope="col" className="px-4 py-3 text-center">CPU Perf</th>
-            <th scope="col" className="px-4 py-3 text-center">GPU FPS</th>
-            <th scope="col" className="px-4 py-3 text-center">Memory</th>
-            <th scope="col" className="px-4 py-3">Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((row, index) => (
-            <tr key={index} className="border-b border-gray-700 hover:bg-gray-700/30">
-              <td className="px-4 py-2 font-medium text-center text-white">{row.cycle}</td>
-              <td className="px-4 py-2">{row.timestamp}</td>
-              <td className="px-4 py-2 text-center">{row.duration.toFixed(2)}</td>
-              <td className="px-4 py-2 text-center">{row.temperature.toFixed(1)}</td>
-              <td className="px-4 py-2 text-center">{row.cpuPerformance.toFixed(1)}</td>
-              <td className="px-4 py-2 text-center">{row.gpuFps.toFixed(1)}</td>
-              <td className="px-4 py-2 text-center">{`${row.memoryUsage} / ${(row.memoryTotal / 1024).toFixed(1)} GB`}</td>
-              <td className={`px-4 py-2 font-semibold ${getStatusColor(row.status)}`}>{row.status}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="h-full flex flex-col bg-gray-900/50 rounded-lg border border-gray-700 overflow-hidden">
+        {/* Fixed Header */}
+        <div className="flex-shrink-0">
+            <table className="w-full text-sm text-left">
+                <thead className="text-xs text-gray-300 uppercase bg-gray-700/50">
+                <tr>
+                    <th scope="col" className="px-4 py-3 text-center w-[8%]">Cycle</th>
+                    <th scope="col" className="px-4 py-3 w-[12%]">Time</th>
+                    <th scope="col" className="px-4 py-3 text-center w-[12%]">Duration (s)</th>
+                    <th scope="col" className="px-4 py-3 text-center w-[12%]">Temp (°C)</th>
+                    <th scope="col" className="px-4 py-3 text-center w-[13%]">CPU Perf</th>
+                    <th scope="col" className="px-4 py-3 text-center w-[13%]">GPU FPS</th>
+                    <th scope="col" className="px-4 py-3 text-center w-[20%]">Memory</th>
+                    <th scope="col" className="px-4 py-3 w-[10%]">Status</th>
+                </tr>
+                </thead>
+            </table>
+        </div>
+
+        {/* Scrollable Body */}
+        <div ref={bodyRef} className="flex-grow overflow-y-auto">
+            <table className="w-full text-sm text-left text-gray-400">
+                <tbody>
+                {data.map((row, index) => (
+                    <tr key={index} className="border-b border-gray-700 hover:bg-gray-700/30">
+                        <td className="px-4 py-2 font-medium text-center text-white w-[8%]">{row.cycle}</td>
+                        <td className="px-4 py-2 w-[12%]">{row.timestamp}</td>
+                        <td className="px-4 py-2 text-center w-[12%]">{row.duration.toFixed(2)}</td>
+                        <td className="px-4 py-2 text-center w-[12%]">{row.temperature.toFixed(1)}</td>
+                        <td className="px-4 py-2 text-center w-[13%]">{row.cpuPerformance.toFixed(1)}</td>
+                        <td className="px-4 py-2 text-center w-[13%]">{row.gpuFps.toFixed(1)}</td>
+                        <td className="px-4 py-2 text-center w-[20%]">{`${row.memoryUsage} / ${(row.memoryTotal / 1024).toFixed(1)} GB`}</td>
+                        <td className={`px-4 py-2 font-semibold w-[10%] ${getStatusColor(row.status)}`}>{row.status}</td>
+                    </tr>
+                ))}
+                </tbody>
+            </table>
+        </div>
     </div>
   );
 };
