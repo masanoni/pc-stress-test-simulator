@@ -1,0 +1,5 @@
+{
+  "name": "PC Stress Test Simulator",
+  "description": "An application to simulate and monitor PC performance under prolonged high load. It tests CPU, GPU, and memory, then records and visualizes performance metrics like processing time and simulated temperature over time.",
+  "requestFramePermissions": []
+}
